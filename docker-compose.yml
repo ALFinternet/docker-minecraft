@@ -40,6 +40,7 @@ services:
       ALLOW_FLIGHT: "true"
       ENABLE_ROLLING_LOGS: "true"
       LOG_TIMESTAMP: "true"
+      SPIGET_RESOURCES: ${SPIGET_RESOURCES}
     ports:
       - "25565:25565"
     volumes:
