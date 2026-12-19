@@ -10,11 +10,13 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
+      - MAPPING=${ROUTER_MAPPING}
     ports:
       - "25565:25565"
     volumes:
       - "${APPDATA}/${MCNAME}/router:/data"
     restart: unless-stopped
+    command: "${ROUTER_CMD}"
 
 networks:
   default:
