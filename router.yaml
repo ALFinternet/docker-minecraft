@@ -6,7 +6,7 @@ services:
   mc-router:
     image: docker.io/itzg/mc-router:latest
     container_name: mc-router
-        environment:
+    environment:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
