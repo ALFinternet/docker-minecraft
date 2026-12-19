@@ -1,0 +1,22 @@
+#
+# https://github.com/itzg/mc-router
+#
+
+services:
+  mc-router:
+    image: docker.io/itzg/mc-router:latest
+    container_name: mc-router
+        environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    ports:
+      - "25565:25565"
+    volumes:
+      - "${APPDATA}/${MCNAME}/router:/data"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: ${CONNET}
+    external: true
