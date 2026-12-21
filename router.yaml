@@ -11,6 +11,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
       - MAPPING=${ROUTER_MAPPING}
+      - USE_PROXY_PROTOCOL=true
     ports:
       - "25565:25565"
     volumes:
