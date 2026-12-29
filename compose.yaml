@@ -46,6 +46,11 @@ services:
       - "25565:25565"
     volumes:
       - "${APPDATA}/${MCNAME}:/data"
+    healthcheck:
+      test: mc-health
+      start_period: 1m
+      interval: 5s
+      retries: 20
 #    depends_on:
 #      - mc-web
     restart: unless-stopped
