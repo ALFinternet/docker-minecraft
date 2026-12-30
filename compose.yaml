@@ -46,11 +46,14 @@ services:
       - "25565:25565"
     volumes:
       - "${APPDATA}/${MCNAME}:/data"
+# healthcheck not working properly for some reason, so disabling for now
     healthcheck:
-      test: mc-health
-      start_period: 1m
-      interval: 5s
-      retries: 20
+      disable: true
+      test: ["NONE"]
+#      test: mc-health
+#      start_period: 1m
+#      interval: 5s
+#      retries: 20
 #    depends_on:
 #      - mc-web
     restart: unless-stopped
